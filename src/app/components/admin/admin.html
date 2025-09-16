@@ -1,0 +1,122 @@
+<div class="admin-container">
+  <h2>Admin Dashboard</h2>
+
+  <div class="tabs">
+    <button
+      class="tab-btn"
+      [class.active]="selectedTab === 'employees'"
+      (click)="selectTab('employees')">
+      Employees
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="selectedTab === 'leaves'"
+      (click)="selectTab('leaves')">
+      Leave Requests
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="selectedTab === 'managers'"
+      (click)="selectTab('managers')">
+      Managers
+    </button>
+  </div>
+
+  <div class="tab-content">
+    <div *ngIf="selectedTab === 'employees'" class="tab-pane">
+      <h3>Employee Management</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let employee of employees">
+            <td>{{ employee.id }}</td>
+            <td>{{ employee.name }}</td>
+            <td>{{ employee.email }}</td>
+            <td>{{ employee.department }}</td>
+            <td>{{ employee.accountStatus }}</td>
+            <td>
+              <button class="btn btn-primary">Edit</button>
+              <button class="btn btn-secondary" (click)="deleteEmployee(employee.id)">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div *ngIf="selectedTab === 'leaves'" class="tab-pane">
+      <h3>Leave Requests</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Employee</th>
+            <th>Start Date</th>
+            <th>End Date</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let leave of leaves">
+            <td>{{ leave.employeeName }}</td>
+            <td>{{ leave.startDate | date }}</td>
+            <td>{{ leave.endDate | date }}</td>
+            <td>{{ leave.reason }}</td>
+            <td>{{ leave.status }}</td>
+            <td>
+              <button
+                class="btn btn-primary"
+                (click)="approveLeave(leave.id)"
+                *ngIf="leave.status === 'PENDING'">
+                Approve
+              </button>
+              <button
+                class="btn btn-secondary"
+                (click)="rejectLeave(leave.id)"
+                *ngIf="leave.status === 'PENDING'">
+                Reject
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="selectedTab === 'managers'" class="tab-pane">
+      <h3>Manager List</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Department</th>
+            <th>Contact</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let manager of managers">
+            <td>{{ manager.id }}</td>
+            <td>{{ manager.name }}</td>
+            <td>{{ manager.email }}</td>
+            <td>{{ manager.department }}</td>
+            <td>{{ manager.contact }}</td>
+            <td>
+              <button class="btn btn-primary">Edit</button>
+              <button class="btn btn-secondary">Delete</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

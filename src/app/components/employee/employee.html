@@ -1,0 +1,117 @@
+<div class="employee-container">
+  <h2>Employee Dashboard</h2>
+
+  <div class="tabs">
+    <button
+      class="tab-btn"
+      [class.active]="selectedTab === 'profile'"
+      (click)="selectTab('profile')">
+      My Profile
+    </button>
+    <button
+      class="tab-btn"
+      [class.active]="selectedTab === 'leaves'"
+      (click)="selectTab('leaves')">
+      My Leaves
+    </button>
+  </div>
+
+  <div class="tab-content">
+    <div *ngIf="selectedTab === 'profile' && employee" class="tab-pane">
+      <div class="card">
+        <div class="card-header">
+          <h3>Personal Information</h3>
+        </div>
+        <div class="card-body">
+          <div class="profile-info">
+            <div class="info-row">
+              <span class="info-label">Name:</span>
+              <span class="info-value">{{ employee.name }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Email:</span>
+              <span class="info-value">{{ employee.email }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Department:</span>
+              <span class="info-value">{{ employee.department }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Designation:</span>
+              <span class="info-value">{{ employee.designation }}</span>
+            </div>
+            <div class="info-row">
+              <span class="info-label">Contact:</span>
+              <span class="info-value">{{ employee.contact }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="selectedTab === 'leaves'" class="tab-pane">
+      <div class="card mb-3">
+        <div class="card-header">
+          <h3>Apply for Leave</h3>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label class="form-label">Start Date</label>
+            <input
+              type="date"
+              class="form-control"
+              [(ngModel)]="newLeave.startDate"
+              name="startDate">
+          </div>
+          <div class="form-group">
+            <label class="form-label">End Date</label>
+            <input
+              type="date"
+              class="form-control"
+              [(ngModel)]="newLeave.endDate"
+              name="endDate">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Reason</label>
+            <textarea
+              class="form-control"
+              [(ngModel)]="newLeave.reason"
+              name="reason"
+              rows="3"></textarea>
+          </div>
+          <button class="btn btn-primary" (click)="applyForLeave()">Apply</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3>My Leave History</h3>
+        </div>
+        <div class="card-body">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Start Date</th>
+                <th>End Date</th>
+                <th>Reason</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let leave of leaves">
+                <td>{{ leave.startDate | date }}</td>
+                <td>{{ leave.endDate | date }}</td>
+                <td>{{ leave.reason }}</td>
+                <td>
+                  <span [class]="'status-' + leave.status.toLowerCase()">
+                    {{ leave.status }}
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

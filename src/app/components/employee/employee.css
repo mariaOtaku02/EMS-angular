@@ -1,0 +1,39 @@
+.employee-container {
+  padding: 1rem;
+}
+
+.profile-info {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.info-row {
+  display: flex;
+  border-bottom: 1px solid #eee;
+  padding: 0.5rem 0;
+}
+
+.info-label {
+  font-weight: 500;
+  min-width: 120px;
+}
+
+.info-value {
+  color: #666;
+}
+
+.status-approved {
+  color: #4caf50;
+  font-weight: 500;
+}
+
+.status-pending {
+  color: #ff9800;
+  font-weight: 500;
+}
+
+.status-rejected {
+  color: #f44336;
+  font-weight: 500;
+}
